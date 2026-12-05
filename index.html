@@ -1155,7 +1155,7 @@ function resetMediaSizeEditor(prefix) { setupMediaSizeEditor(prefix, 'sq', 'xs')
 
 /* ── INVENTARIO ── */
 let inventoryFiltered = [];
-function openInventory() { if (!adminMode) return; closeFabMoreMenu(); renderInventory(); document.getElementById('inventoryDialog').showModal(); }
+function openInventory() { if (!adminMode) return; closeFabMoreMenu(); renderInventory(); openInventoryInNewWindow(); }
 function closeInventory() { document.getElementById('inventoryDialog').close(); }
 function refreshInventory() { renderInventory(); showSync('📊 Actualizado','success',1500); }
 function openInventoryInNewWindow() { const w = window.open('','_blank'); if (!w) { alert('⚠️ Permití ventanas emergentes'); return; } const st = Array.from(document.querySelectorAll('style, link[rel="stylesheet"]')).map(e => e.outerHTML).join('\n'); const ch = document.getElementById('inventoryCards').innerHTML; const th = document.querySelector('.inventory-table-wrap').outerHTML; w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Inventario</title>${st}</head><body style="padding:20px; background:var(--color-bg);"><h2 style="color:var(--color-primary); margin-bottom:16px;">📊 Inventario</h2><div class="inventory-cards">${ch}</div>${th}</body></html>`); w.document.close(); }
